@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="homeappPage.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <title>Numos - Horas de estudo</title>
+
+  <style>
+    /* Destaca a página atual na barra lateral */
+    .side-bar .links a.ativo {
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* ================= HORAS DE ESTUDO ================= */
+
+    .estudos-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      margin: 30px 0;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+      border-left: 5px solid #143FA7;
+    }
+
+    .estudos-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .estudos-header h2 {
+      color: #143FA7;
+      font-size: 21px;
+      margin: 0;
+    }
+
+    .estudos-header p {
+      color: #777;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .estudos-hoje {
+      background: #f1f5ff;
+      padding: 17px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .estudos-hoje span {
+      display: block;
+      color: #666;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .estudos-hoje strong {
+      color: #143FA7;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .estudos-form {
+      display: flex;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .estudos-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+      min-width: 100px;
+    }
+
+    .estudos-input-group label {
+      font-size: 13px;
+      color: #555;
+      font-weight: 600;
+    }
+
+    .estudos-input-group input {
+      width: 100%;
+      box-sizing: border-box;
+      height: 43px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      padding: 0 12px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .estudos-input-group input:focus {
+      border-color: #143FA7;
+    }
+
+    .btn-registrar-estudo {
+      height: 43px;
+      padding: 0 22px;
+      background: #143FA7;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .btn-registrar-estudo:hover {
+      background: #0e307f;
+    }
+
+    .btn-registrar-estudo:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .estudos-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+    }
+
+    .estudos-status {
+      color: #777;
+      font-size: 12px;
+    }
+
+    .estudos-link {
+      color: #143FA7;
+      font-weight: 600;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .estudos-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .estudos-card {
+        padding: 18px;
+      }
+
+      .estudos-form {
+        align-items: stretch;
+      }
+
+      .estudos-input-group {
+        min-width: 0;
+        width: calc(50% - 6px);
+      }
+
+      .btn-registrar-estudo {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="main">
+
+    <div class="side-bar" data-aos="fade-right" data-aos-duration="700">
+
+      <div class="title">
+        <a href="homepage.html">Numos</a>
+      </div>
+
+      <div class="links">
+        <a href="homepage.html#geral">Geral</a>
+        <a href="homepage.html#meusGastos">Meus gastos</a>
+        <a href="horasEstudo.html" class="ativo" aria-current="page">Horas de estudo</a>
+      </div>
+
+      <div class="logoutt">
+        <button class="logout" type="button" onclick="logout()">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Sair</span>
+        </button>
+      </div>
+
+    </div>
+
+    <div class="content">
+
+      <section class="estudos-card" data-aos="fade-up">
+
+        <div class="estudos-header">
+          <div>
+            <h2>
+              <i class="fa-solid fa-book-open"></i>
+              Horas de estudo
+            </h2>
+            <p>Acompanhe e registre seu tempo de estudo.</p>
+          </div>
+        </div>
+
+        <div class="estudos-hoje">
+          <span>Você estudou hoje</span>
+          <strong id="horasEstudadasHoje">0h 00min</strong>
+        </div>
+
+        <form class="estudos-form" id="formHorasEstudo">
+
+          <div class="estudos-input-group">
+            <label for="inputHoras">Horas</label>
+            <input
+              type="number"
+              id="inputHoras"
+              min="0"
+              step="1"
+              placeholder="Ex: 2"
+              value="0"
+            />
+          </div>
+
+          <div class="estudos-input-group">
+            <label for="inputMinutos">Minutos</label>
+            <input
+              type="number"
+              id="inputMinutos"
+              min="0"
+              max="59"
+              step="1"
+              placeholder="Ex: 30"
+              value="0"
+            />
+          </div>
+
+          <button type="submit" class="btn-registrar-estudo" id="btnRegistrarEstudo">
+            <i class="fa-solid fa-plus"></i>
+            Registrar horas
+          </button>
+
+        </form>
+
+        <div class="estudos-footer">
+          <span class="estudos-status" id="statusHorasEstudo">
+            Registre seu tempo de estudo diário.
+          </span>
+        </div>
+
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+
+  <script src="/firebase-init.js"></script>
+  <script src="/auth-guard.js"></script>
+  <script src="horasEstudo.js"></script>
+
+</body>
+</html>
